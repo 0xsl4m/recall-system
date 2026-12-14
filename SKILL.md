@@ -1,6 +1,6 @@
 ---
 name: Recall Block
-description: Spaced-recall system for any study repository that has a Reviews/ folder. Use at the start of a study session to run a review block ("اسألني", "ريكول", "مراجعة", "block", "quiz me"); at the end of a session to turn a finished note into question items (banking); and to bootstrap the system into a new or legacy repository ("نبدأ recall على الريبو دي", "set up recall here"). Also use when the user asks for the dashboard, mastery numbers, or what is due.
+description: Spaced-recall system for any study repository that has a Reviews/ folder. Use at the start of a study session to run a review block ("quiz me", "review block", "what's due"); at the end of a session to turn a finished note into question items ("bank this note", "learn this note"); and to bootstrap the system into a new or legacy repository ("set up recall here"). Also use when the user asks for the dashboard, mastery numbers, or what is due. The Arabic equivalents of those phrases trigger the same three modes.
 ---
 
 # Recall system
@@ -14,6 +14,8 @@ Executable half of the `Reviews/` design. Three modes:
 | **Bootstrap** | repo has no `Reviews/` yet | discovery → taxonomy → skeleton → map → first learn pass |
 
 Design contract: `docs/design.md` inside this skill, and `RECALL-PLAN.md` in the study repo. **Precedence: the study repo's `RECALL-PLAN.md` → this skill's `docs/design.md` → this file.** If they disagree, follow the repo's plan and fix this file afterwards.
+
+Triggers are language-agnostic: any phrasing that asks to be quizzed, to bank a finished note, or to set the system up maps to the mode above. The questions themselves are asked in the user's language, and the technical terms stay in English.
 
 ## 1. Locate
 
@@ -41,16 +43,16 @@ Two alternates replace the normal fill:
 
 ## 3. Ask
 
-- Egyptian Arabic, numbered, **no answers, no hints, no "هل فاكر"**, never yes/no.
+- In the user's language (Egyptian Arabic by default), numbered, **no answers, no hints, no "do you remember"**, never yes/no.
 - Mix per block: ~40% explain, ~30% scenario, ~20% compare / fix-the-misconception, ~10% transfer to a case never seen.
 - **Variant rotation:** never the same variant twice in a row for the same item; at stage 2+ prefer open formats (explain, draw, reconstruct); an item must pass **two different variants** before it can reach stage 5.
-- Ask `know` and `why` items in 1–3 lines; `do` items as "اكتب الخطوات"; `transfer` items as a changed scenario (new package name, new auth flow, new position in the pipeline).
+- Ask `know` and `why` items in 1–3 lines; `do` items as "walk me through the steps"; `transfer` items as a changed scenario (new package name, new auth flow, new position in the pipeline).
 - One item per question. Do not bundle.
 
 ## 4. Grade and teach
 
 - **✅** right answer **and** right reason. **🟡** conclusion right and reason missing/wrong (or the reverse). **❌** wrong or blank.
-- Strict: "كنت هقولها" is ❌. Grade the technical content, not the Arabic wording.
+- Strict: "I was about to say it" is ❌. Grade the technical content, not the wording.
 - The bank's answer key is a **rubric, not a script**. It has *required points*, *traps*, and one *reference answer*.
 - For every miss: name the exact error → give the rule → give a **new representation** (`table`, `analogy`, `scenario`, `diagram`, `code-trace`, `lab`, `writeup`). Read the last sessions to avoid reusing the same representation for the same item.
 - Never add a fact that is not in the note or the answer key. If the note is thin or wrong, fix the note first, then the bank.

@@ -41,7 +41,7 @@ C:\Users\<you>\.config\opencode\skills\recall\   (Windows)
 
 2. In the repository you study in, open a session and say:
 
-> أنا عايز أبدأ نظام recall على الريبو دي
+> Set up the recall system in this repository.
 
 The agent switches to **bootstrap mode**: it inspects the tree, proposes a taxonomy and a first slice of notes, and waits for your approval before writing anything.
 
@@ -51,9 +51,11 @@ The agent switches to **bootstrap mode**: it inspects the tree, proposes a taxon
 
 | Mode | You say | The agent does |
 |---|---|---|
-| Review | "اسألني" / "rickol" / "block" | builds 10–15 due items, asks, grades, explains, writes back |
-| Learn | "هنذاكر النوت دي" | reads, banks 5–12 items, lints coverage, runs an ungraded encoding check |
-| Bootstrap | "نبدأ recall هنا" | discovery → taxonomy → skeleton → map → first learn pass |
+| Review | "quiz me" / "review block" / "what's due" | builds 10–15 due items, asks, grades, explains, writes back |
+| Learn | "bank this note" / "learn this note" | reads, banks 5–12 items, lints coverage, runs an ungraded encoding check |
+| Bootstrap | "set up recall here" | discovery → taxonomy → skeleton → map → first learn pass |
+
+The trigger phrases are matched in any language; the examples above are the English ones.
 
 ## Daily flow
 

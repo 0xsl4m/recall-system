@@ -6,7 +6,7 @@ A complete walkthrough of the first two weeks, using a hypothetical repo about H
 
 You say:
 
-> أنا عايز أبدأ نظام recall على الريبو دي.
+> Set up the recall system in this repository.
 
 The agent scans `notes/` and reports:
 

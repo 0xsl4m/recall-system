@@ -60,7 +60,7 @@ Expected output ends with `OK (9 checks)`.
 
 Open your notes repository and say:
 
-> أنا عايز أبدأ نظام recall على الريبو دي — الريبو قديمة، ومش عايز نعيد تنسيقها.
+> Set up the recall system in this repository. It is an old repo, and I don't want the notes reformatted.
 
 The agent enters **bootstrap mode**: it inspects the tree, reports note count, folders and duplicates, proposes a subject and domains, and proposes a first slice of three notes. It writes nothing until you approve.
 
