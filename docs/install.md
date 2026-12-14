@@ -33,7 +33,8 @@ tests/run_tests.py and tell me the path you used.
 Restart the session, then:
 
 ```bash
-python <skills-dir>/recall/tests/run_tests.py     # must end with: OK (9 checks)
+python <skills-dir>/recall/tests/run_tests.py              # must end with: OK (12 checks)
+python <skills-dir>/recall/scripts/build_dashboard.py --help
 ```
 
 Ask the agent to list its skills; the name is **Recall Block**. If it does not appear, the table in [harnesses.md](harnesses.md#verify-the-install) covers the five usual causes.
@@ -58,6 +59,7 @@ Reviews/
 ├── labs.md
 ├── map.md
 ├── dashboard.md
+├── dashboard.html      (generated on demand)
 ├── bank/               (untracked)
 └── sessions/           (untracked)
 ```

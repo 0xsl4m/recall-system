@@ -69,6 +69,51 @@ def read_table(path: Path) -> list[dict[str, str]]:
     return rows
 
 
+def read_table_rows(text: str) -> list[list[str]]:
+    """Every markdown table row in `text`, header included, separators dropped."""
+    rows: list[list[str]] = []
+    for line in text.splitlines():
+        line = line.strip()
+        if not line.startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        if all(set(c) <= set("-: ") for c in cells):
+            continue
+        rows.append(cells)
+    return rows
+
+
+def read_log(path: Path) -> list[list[str]]:
+    """The block table of log.md, header row first."""
+    if not path.exists():
+        return []
+    block: list[str] = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.strip().startswith("|"):
+            block.append(line)
+        elif block:
+            break
+    return read_table_rows("\n".join(block))
+
+
+def read_labs(path: Path) -> list[list[str]]:
+    """The Attempts table of labs.md, header row first."""
+    if not path.exists():
+        return []
+    text = path.read_text(encoding="utf-8")
+    m = re.search(r"^##\s+Attempts\s*$(.*?)(?=^##\s|\Z)", text, re.S | re.M)
+    return read_table_rows(m.group(1)) if m else []
+
+
+def read_labs_pending(path: Path) -> list[list[str]]:
+    """The Pending attempts table of labs.md, header row first."""
+    if not path.exists():
+        return []
+    text = path.read_text(encoding="utf-8")
+    m = re.search(r"^##\s+Pending attempts\s*$(.*?)(?=^##\s|\Z)", text, re.S | re.M)
+    return read_table_rows(m.group(1)) if m else []
+
+
 def history_counts(history: str) -> Counter:
     counts: Counter = Counter()
     for ch, name in EMOJI.items():
@@ -213,6 +258,7 @@ def main() -> int:
     parser.add_argument("--items", default="Reviews/items.md")
     parser.add_argument("--bank", default=None, help="Reviews/bank directory")
     parser.add_argument("--labs", default=None, help="Reviews/labs.md")
+    parser.add_argument("--log", default=None, help="Reviews/log.md")
     parser.add_argument("--today", default=None)
     parser.add_argument("--mode", choices=["normal", "sweep", "cumulative"], default="normal")
     parser.add_argument("--dashboard", default=None, help="write the generated dashboard here")
@@ -307,6 +353,14 @@ def main() -> int:
             }
         )
 
+    stages = Counter(i["stage"] for i in items)
+    levels = Counter(i["level"] for i in items if i["level"])
+    repeat = [i for i in items if i["lapses"] >= 2]
+    stale_notes = sorted({i["note"] for i in stale})
+    lab_rows = read_labs(Path(args.labs)) if args.labs else []
+    lab_pending = read_labs_pending(Path(args.labs)) if args.labs else []
+    log_rows = read_log(Path(args.log)) if args.log else []
+
     if args.json:
         print(
             json.dumps(
@@ -317,6 +371,7 @@ def main() -> int:
                     "due": len(due),
                     "overdue": len(overdue),
                     "stale": [i["id"] for i in stale],
+                    "stale_notes": stale_notes,
                     "load": dict(load),
                     "block": [i["id"] for i in block],
                     "domains": domain_rows,
@@ -329,6 +384,30 @@ def main() -> int:
                         }
                         for tag, c in acc.items()
                     },
+                    "stages": {str(s): stages.get(s, 0) for s in range(6)},
+                    "levels": {lv: levels.get(lv, 0) for lv in LEVELS},
+                    "repeat": [i["id"] for i in repeat],
+                    "items": [
+                        {
+                            "id": i["id"],
+                            "tag": i["tag"],
+                            "note": i["note"],
+                            "level": i["level"],
+                            "domain": i["domain"],
+                            "kind": i["kind"],
+                            "stage": i["stage"],
+                            "streak": i["streak"],
+                            "lapses": i["lapses"],
+                            "next": i["next"].isoformat(),
+                            "last": i["last"],
+                            "last_date": i["last_date"].isoformat() if i["last_date"] else None,
+                            "counts": dict(i["counts"]),
+                        }
+                        for i in items
+                    ],
+                    "labs": lab_rows,
+                    "labs_pending": lab_pending,
+                    "log": log_rows,
                 },
                 ensure_ascii=False,
                 indent=2,
@@ -354,9 +433,7 @@ def main() -> int:
         print(f"  ... and {len(due) - 20} more")
     print()
 
-    stages = Counter(i["stage"] for i in items)
     print("Stage distribution: " + " | ".join(f"{s}: {stages.get(s, 0)}" for s in range(6)))
-    levels = Counter(i["level"] for i in items if i["level"])
     if levels:
         print("Level distribution: " + " | ".join(f"{lv}: {levels.get(lv, 0)}" for lv in LEVELS))
     print()
@@ -384,10 +461,9 @@ def main() -> int:
             print(f"  {lv:<9} {total:>2} | {c['ok']}/{c['partial']}/{c['fail']}  ({ratio:.0%})")
         print()
 
-    repeat = [i for i in items if i["lapses"] >= 2]
     print("Repeat offenders (lapses >= 2): " + (", ".join(i["id"] for i in repeat) if repeat else "none"))
     if stale:
-        print("Stale notes (no review in 30+ days): " + ", ".join(sorted({i['note'] for i in stale})))
+        print("Stale notes (no review in 30+ days): " + ", ".join(stale_notes))
     print()
 
     print(f"Suggested block ({len(block)}):")
@@ -425,16 +501,9 @@ def main() -> int:
             ratio = c["ok"] / total if total else 0
             lines.append(f"| {tag} | {total} | {c['ok']}/{c['partial']}/{c['fail']} | {ratio:.0%} |")
         if stale:
-            lines += ["", "## Stale notes", "", ", ".join(sorted({i["note"] for i in stale}))]
-        if args.labs and Path(args.labs).exists():
-            lab_text = Path(args.labs).read_text(encoding="utf-8")
-            m = re.search(r"^## Attempts(.*?)(?=^## )", lab_text, re.S | re.M)
-            section = m.group(1) if m else ""
-            rows = [
-                l for l in section.splitlines()
-                if l.strip().startswith("|") and "---" not in l and "| Date" not in l
-            ]
-            lines += ["", "## Practical evidence", "", f"{len(rows)} recorded attempt(s) in `labs.md`."]
+            lines += ["", "## Stale notes", "", ", ".join(stale_notes)]
+        if lab_rows:
+            lines += ["", "## Practical evidence", "", f"{max(0, len(lab_rows) - 1)} recorded attempt(s) in `labs.md`."]
         lines += [
             "",
             "## CV gate",

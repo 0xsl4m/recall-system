@@ -27,7 +27,7 @@ Install the skill at https://github.com/0xsl4m/recall-system
    skills/recall/ and add the section from skills/recall/templates/AGENTS-snippet.md
    to the instruction file this harness reads (AGENTS.md, CLAUDE.md, GEMINI.md,
    .cursor/rules, .github/copilot-instructions.md, ...), with the path skills/recall/SKILL.md.
-5. Verify: python <skills-dir>/recall/tests/run_tests.py must end with "OK (9 checks)".
+5. Verify: python <skills-dir>/recall/tests/run_tests.py must end with "OK (12 checks)".
 6. Report the exact path you used and whether it is user-level or project-level.
    Do not modify my notes.
 ```
@@ -124,7 +124,7 @@ This is also the right choice for a public repository: anyone who clones it gets
 3. **Run the tests** from the installed folder:
 
 ```bash
-python <skills-dir>/recall/tests/run_tests.py     # must end with: OK (9 checks)
+python <skills-dir>/recall/tests/run_tests.py     # must end with: OK (12 checks)
 ```
 
 If the skill does not appear:

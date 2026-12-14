@@ -96,4 +96,8 @@ python scripts/bank_lint.py --bank Reviews/bank --items Reviews/items.md
 # regenerate the note map (preserves statuses and review dates)
 python scripts/map_repo.py --root . --subject web --out Reviews/map.md \
        --bank Reviews/bank --items Reviews/items.md --exclude "README.md"
+
+# the local page: one file, opens from disk
+python scripts/build_dashboard.py --items Reviews/items.md --bank Reviews/bank \
+       --labs Reviews/labs.md --log Reviews/log.md --out Reviews/dashboard.html --open
 ```

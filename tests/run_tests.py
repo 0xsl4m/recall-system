@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -67,6 +68,14 @@ def main() -> int:
 
     mp = run("map_repo.py", "--root", str(FIXTURE), "--subject", "fixture", "--exclude", "items.md,bank")
     check("map_repo finds 1 note", "1 notes" in mp.stdout or "Total: **1**" in mp.stdout, mp.stdout.strip()[:160])
+
+    tmp = Path(tempfile.mkdtemp())
+    dash_out = tmp / "dashboard.html"
+    dash = run("build_dashboard.py", "--items", items, "--bank", bank, "--out", str(dash_out), "--today", TODAY)
+    check("dashboard builds", dash.returncode == 0 and dash_out.exists(), (dash.stdout + dash.stderr)[:200])
+    page = dash_out.read_text(encoding="utf-8") if dash_out.exists() else ""
+    check("dashboard lists the due item", "T1-EX-01" in page, page[:200])
+    check("dashboard carries the date", TODAY in page, page[:200])
 
     for name, ok, detail in checks:
         print(f"{'PASS' if ok else 'FAIL'}  {name}" + ("" if ok else f"\n      {detail}"))

@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.2.0 — 2026-12-14
+
+**Local dashboard**
+
+- **`scripts/build_dashboard.py`** — renders the whole state as one self-contained HTML page: no server, no JavaScript, no network. Opens straight from the filesystem and prints to PDF.
+- **Sections**: headline numbers, mastery by domain, knowledge level mix, stage ladder, 14-day due load, weakest tags, suggested block, due queue, practical track (attempts, or the pending tasks when there are none), recent blocks.
+- **`recall_stats.py --json`** now carries the stage and level distributions, repeat offenders, the full item list, the labs tables and the block log, plus a `--log` flag. The HTML has one source of numbers.
+- **`templates/Reviews-README.md`** documents the page and the command that builds it.
+- **Tests**: a fixture build of the page, now 12 checks.
+
 ## v1.1.0 — 2026-12-14
 
 Harness-agnostic install.

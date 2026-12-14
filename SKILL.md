@@ -77,6 +77,7 @@ Then:
 3. Write/append `Reviews/sessions/<date>-block-<n>.md`: per item the variant asked, the user's answer (compressed), the grade, and the `repr` used.
 4. Update the `Due queue` section of `items.md` with the next three dates.
 5. Re-run `scripts/recall_stats.py` and report the numbers.
+6. Refresh the local page: run `scripts/build_dashboard.py --items Reviews/items.md --bank Reviews/bank --labs Reviews/labs.md --log Reviews/log.md --out Reviews/dashboard.html`. Mention the path; it is one self-contained HTML file, no server.
 
 ## 6. End of a note — banking
 

@@ -50,6 +50,7 @@ Reviews/
 ├── labs.md                     practical evidence (tracked)
 ├── map.md                      every note with a status (tracked, generated)
 ├── dashboard.md                generated, never hand-edited (tracked)
+├── dashboard.html              the local page (generated, optional)
 ├── bank/                       UNTRACKED — one file per note
 │   └── 08-intent-sharpening.md
 └── sessions/                   UNTRACKED — one file per block
@@ -149,7 +150,9 @@ evidence  note · lab · ctf · project · real-target
 
 Metrics: accuracy per tag, domain, level and stage; per variant and per representation; repeat offenders; stale notes (>30 days); lab time, hints, reproducibility, report quality; false positives / negatives.
 
-`dashboard.md` is generated. Draft mastery:
+`dashboard.md` is generated for the repository; `dashboard.html` is the same numbers as one self-contained page — no server, no JavaScript, no network — for a human to open or print.
+
+Draft mastery:
 
 ```text
 mastery = 100 * Σ(w · s · c) / Σw

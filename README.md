@@ -8,7 +8,7 @@ Built for people who study by hand — pentesting, programming, languages — wh
 
 - **A skill** (`SKILL.md`) that tells any AI agent exactly how to run a review block, bank a note, and bootstrap a new repo.
 - **A data model** (`templates/`) — nine small Markdown files that live in your notes repo under `Reviews/`.
-- **Three scripts** (`scripts/`) — stats + block suggestion + dashboard, coverage lint, and a filesystem note map.
+- **Three scripts** (`scripts/`) — stats + block suggestion + dashboard, coverage lint, and a filesystem note map — plus a fourth that renders the state as a local HTML page.
 - **A design** (`docs/design.md`) — every decision with its reason and its evidence.
 
 No app, no account, no build step. Markdown and Python 3.10+.
@@ -25,9 +25,9 @@ recall-system/
 │   ├── quickstart.md     the first two weeks, day by day
 │   └── faq.md            why Markdown, why untracked, why 12 items
 ├── templates/            the Reviews/ files to copy into a notes repo
-├── scripts/              recall_stats.py · bank_lint.py · map_repo.py
+├── scripts/              recall_stats.py · bank_lint.py · map_repo.py · build_dashboard.py
 ├── examples/             one sanitized bank, annotated line by line
-├── tests/                fixture repo + 9 checks, no dependencies
+├── tests/                fixture repo + 12 checks, no dependencies
 └── .github/workflows/    CI on Python 3.10 and 3.12
 ```
 
@@ -105,9 +105,24 @@ python scripts/bank_lint.py --bank Reviews/bank --items Reviews/items.md
 
 # map every note in a repo (whole vault at once, duplicates flagged)
 python scripts/map_repo.py --root . --subject web --out Reviews/map.md
+
+# one self-contained local page: no server, no JavaScript, no network
+python scripts/build_dashboard.py --items Reviews/items.md --bank Reviews/bank \
+       --labs Reviews/labs.md --log Reviews/log.md --out Reviews/dashboard.html --open
 ```
 
 `--today YYYY-MM-DD` and `--json` are available on the stats script; `--mode sweep|cumulative` changes the suggested block.
+
+## Dashboard
+
+`build_dashboard.py` writes one self-contained HTML file — no server, no JavaScript, no network — with the due load for the next 14 days, mastery by domain, the level and stage mix, the weakest tags, the suggested block, the practical track and the last blocks. Open it from disk, or print it to PDF.
+
+```bash
+python scripts/build_dashboard.py --items Reviews/items.md --bank Reviews/bank \
+       --labs Reviews/labs.md --log Reviews/log.md --out Reviews/dashboard.html --open
+```
+
+`dashboard.md` stays the agent-facing summary inside the repository; `dashboard.html` is the page for you.
 
 ## Files it creates
 
@@ -120,6 +135,7 @@ Reviews/
 ├── labs.md        practical evidence             tracked
 ├── map.md         note status map (generated)    tracked
 ├── dashboard.md   mastery + CV gate (generated)  tracked
+├── dashboard.html local page, one file (generated) optional
 ├── bank/          questions + answer keys        UNTRACKED
 └── sessions/      what was asked and graded      UNTRACKED
 ```
@@ -149,7 +165,7 @@ Reviews/
 ## Tests
 
 ```bash
-python tests/run_tests.py     # 9 checks, no dependencies
+python tests/run_tests.py     # 12 checks, no dependencies
 ```
 
 The suite runs the three scripts against `tests/fixture/` and asserts the numbers. It is also the CI job in `.github/workflows/tests.yml` (Python 3.10 and 3.12).
@@ -163,7 +179,7 @@ The suite runs the three scripts against `tests/fixture/` and asserts the number
 
 ## Status
 
-v1.1.0 — harness-agnostic install, English-only docs, scripts tested, an Android study repository running on it since 2026-12-14.
+v1.2.0 — harness-agnostic install, a local HTML dashboard, English-only docs, scripts tested, an Android study repository running on it since 2026-12-14.
 
 ## Licence
 
