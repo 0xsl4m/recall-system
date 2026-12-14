@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.1.0 — 2026-12-14
+
+Harness-agnostic install.
+
+- **`docs/harnesses.md`** — one page for every harness: Claude Code, OpenCode, Gemini CLI, Codex, Cursor, Copilot, Cline, Windsurf, Aider, and any harness on the open `.agents/skills` standard. Includes the paste-to-agent install prompt, the copy commands, the no-loader (vendor into the repo) fallback, verification and uninstall.
+- **`README.md`** — install rewritten around three methods: ask the agent, copy the folder, vendor it. The OpenCode-only paths are gone from the front page.
+- **`docs/install.md`** — restructured around the same three methods, with troubleshooting for scope problems (user-level vs project-level) instead of only OpenCode's.
+- **`SKILL.md`** — states that it is the only entry point and that tool-specific paths belong in the harness doc; trigger phrases are language-agnostic and the examples are English.
+- **`templates/AGENTS-snippet.md`** — no longer assumes a global install; points at `SKILL.md` or `skills/recall/SKILL.md`.
+- **Docs are English-only** — the Arabic example prompts were removed from the README, install and quickstart.
+
 ## v1.0.0 — 2026-12-14
 
 First public release.

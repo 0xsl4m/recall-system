@@ -1,5 +1,9 @@
 # FAQ
 
+## Which harnesses does it work with?
+
+Any of them. The package is a folder with `SKILL.md` at its root, which is the open Agent Skills layout — the same file works in Claude Code, OpenCode, Gemini CLI, Codex, Cursor, Copilot, Cline or Aider. Harnesses that load skills read the folder directly; harnesses that only read an instruction file get one line pointing at `SKILL.md`. The exact paths, the copy commands, and the no-loader fallback are in [harnesses.md](harnesses.md).
+
 ## Is this Anki?
 
 No, and it is not trying to be. Anki schedules cards; this schedules **items that have a coverage link, a knowledge level, and a rubric**. The point is not to remember a card, it is to prove you can explain a mechanism, walk a procedure, and transfer it to a case you have not seen.

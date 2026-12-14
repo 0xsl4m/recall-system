@@ -17,6 +17,8 @@ Design contract: `docs/design.md` inside this skill, and `RECALL-PLAN.md` in the
 
 Triggers are language-agnostic: any phrasing that asks to be quizzed, to bank a finished note, or to set the system up maps to the mode above. The questions themselves are asked in the user's language, and the technical terms stay in English.
 
+**Portability.** This file is the only entry point. A harness that loads skills treats this folder as the skill; a harness that only reads an instruction file gets a pointer to this file from `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` or whatever it reads. Nothing here depends on one tool — if a path or a command only exists in OpenCode, Claude Code or Gemini CLI, it belongs in `docs/harnesses.md`, not in this procedure.
+
 ## 1. Locate
 
 - Run `scripts/recall_stats.py` first: it tells you bank size, due load, weakest tags and a suggested block. Use `--items <repo>/Reviews/items.md`.

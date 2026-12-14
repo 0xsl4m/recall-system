@@ -6,7 +6,7 @@ Built for people who study by hand — pentesting, programming, languages — wh
 
 ## What it is
 
-- **A skill** (`SKILL.md`) that tells an AI agent exactly how to run a review block, bank a note, and bootstrap a new repo.
+- **A skill** (`SKILL.md`) that tells any AI agent exactly how to run a review block, bank a note, and bootstrap a new repo.
 - **A data model** (`templates/`) — nine small Markdown files that live in your notes repo under `Reviews/`.
 - **Three scripts** (`scripts/`) — stats + block suggestion + dashboard, coverage lint, and a filesystem note map.
 - **A design** (`docs/design.md`) — every decision with its reason and its evidence.
@@ -20,6 +20,7 @@ recall-system/
 ├── SKILL.md              the executable procedure — what the agent follows
 ├── docs/
 │   ├── design.md         every decision (D1–D25), with reasons and evidence
+│   ├── harnesses.md      install in Claude Code, OpenCode, Gemini, Codex, or none
 │   ├── install.md        install, verify, troubleshoot
 │   ├── quickstart.md     the first two weeks, day by day
 │   └── faq.md            why Markdown, why untracked, why 12 items
@@ -32,20 +33,33 @@ recall-system/
 
 ## Install
 
-1. Copy this folder to your OpenCode skills directory:
+Works with any agent harness — Claude Code, OpenCode, Gemini CLI, Codex, Cursor, Copilot, or one with no skill support at all. The format is the open Agent Skills layout: a folder with `SKILL.md` at its root, placed wherever your harness discovers skills.
+
+**Ask the agent to install it.** Open a session and paste:
 
 ```text
-~/.config/opencode/skills/recall/        (Linux, macOS)
-C:\Users\<you>\.config\opencode\skills\recall\   (Windows)
+Install the skill at https://github.com/0xsl4m/recall-system as "recall"
+wherever this harness discovers skills: user-level if it has one, project-level
+otherwise. If this harness has no skill loader, copy it into this repository as
+skills/recall/ and add skills/recall/templates/AGENTS-snippet.md to the
+instruction file you read. Then run tests/run_tests.py and tell me the path.
 ```
 
-2. In the repository you study in, open a session and say:
+The agent finds the directory, copies the folder, falls back to vendoring when there is no loader, and verifies the install.
 
-> Set up the recall system in this repository.
+**Or copy it yourself:**
 
-The agent switches to **bootstrap mode**: it inspects the tree, proposes a taxonomy and a first slice of notes, and waits for your approval before writing anything.
+| Harness | User-level | Project-level |
+|---|---|---|
+| Claude Code | `~/.claude/skills/` | `.claude/skills/` |
+| OpenCode | `~/.config/opencode/skills/` | `.opencode/skills/` |
+| Gemini CLI | `~/.gemini/skills/` | `.gemini/skills/` |
+| Codex | `~/.agents/skills/` | `.agents/skills/` |
+| Anything on the open standard | `~/.agents/skills/` | `.agents/skills/` |
 
-3. Alternatively, create `Reviews/` by hand from `templates/` and add the paragraph from `templates/AGENTS-snippet.md` to your `AGENTS.md`. Then the skill runs in **review mode** on the next session.
+The target is `<skills-dir>/recall/SKILL.md`. Full commands per method, including Gemini CLI's one-line installer, the no-loader case, and how to verify: [docs/harnesses.md](docs/harnesses.md).
+
+**Then create the data.** In your notes repository, say *"Set up the recall system in this repository."* The agent scans the tree, proposes a taxonomy and a first slice of notes, and writes nothing until you approve. What it creates is under [Files it creates](#files-it-creates).
 
 ## The three modes
 
@@ -126,6 +140,7 @@ Reviews/
 | Document | For |
 |---|---|
 | [`docs/install.md`](docs/install.md) | install, verify, troubleshoot |
+| [`docs/harnesses.md`](docs/harnesses.md) | install in a specific harness, or in one with no skill support |
 | [`docs/quickstart.md`](docs/quickstart.md) | a full walkthrough of the first two weeks |
 | [`docs/design.md`](docs/design.md) | every decision (D1–D25) with its reason and evidence |
 | [`docs/faq.md`](docs/faq.md) | why Markdown, why untracked, why 12 items, why mastery starts near zero |
@@ -148,7 +163,7 @@ The suite runs the three scripts against `tests/fixture/` and asserts the number
 
 ## Status
 
-v1.0.0 — design complete, scripts tested, documentation written, an Android study repository running on it since 2026-12-14.
+v1.1.0 — harness-agnostic install, English-only docs, scripts tested, an Android study repository running on it since 2026-12-14.
 
 ## Licence
 
