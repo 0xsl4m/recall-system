@@ -47,9 +47,10 @@ python ~/.config/opencode/skills/recall/scripts/map_repo.py --help
 
 Each must print a usage block and exit 0.
 
-Run the bundled test suite — it creates a temporary fixture, runs both scripts, and asserts the numbers:
+Run the bundled test suite from the repository root — it runs the scripts against `tests/fixture/` and asserts the numbers:
 
 ```bash
+cd recall-system
 python tests/run_tests.py
 ```
 

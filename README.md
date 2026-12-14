@@ -13,6 +13,23 @@ Built for people who study by hand — pentesting, programming, languages — wh
 
 No app, no account, no build step. Markdown and Python 3.10+.
 
+## Repository layout
+
+```text
+recall-system/
+├── SKILL.md              the executable procedure — what the agent follows
+├── docs/
+│   ├── design.md         every decision (D1–D25), with reasons and evidence
+│   ├── install.md        install, verify, troubleshoot
+│   ├── quickstart.md     the first two weeks, day by day
+│   └── faq.md            why Markdown, why untracked, why 12 items
+├── templates/            the Reviews/ files to copy into a notes repo
+├── scripts/              recall_stats.py · bank_lint.py · map_repo.py
+├── examples/             one sanitized bank, annotated line by line
+├── tests/                fixture repo + 9 checks, no dependencies
+└── .github/workflows/    CI on Python 3.10 and 3.12
+```
+
 ## Install
 
 1. Copy this folder to your OpenCode skills directory:
