@@ -1,0 +1,5 @@
+# Recall system — local only (spoilers and personal data)
+Reviews/bank/
+Reviews/sessions/
+Reviews/questions/
+Reviews/dashboard.local.md

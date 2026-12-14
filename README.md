@@ -1,0 +1,137 @@
+# Recall system
+
+A spaced-recall layer for any study repository. It turns finished notes into atomic question items, schedules them, measures what decays, and produces a dashboard you can trust more than your memory.
+
+Built for people who study by hand — pentesting, programming, languages — where "I recognise it" is not the same as "I can do it".
+
+## What it is
+
+- **A skill** (`SKILL.md`) that tells an AI agent exactly how to run a review block, bank a note, and bootstrap a new repo.
+- **A data model** (`templates/`) — nine small Markdown files that live in your notes repo under `Reviews/`.
+- **Three scripts** (`scripts/`) — stats + block suggestion + dashboard, coverage lint, and a filesystem note map.
+- **A design** (`docs/design.md`) — every decision with its reason and its evidence.
+
+No app, no account, no build step. Markdown and Python 3.10+.
+
+## Install
+
+1. Copy this folder to your OpenCode skills directory:
+
+```text
+~/.config/opencode/skills/recall/        (Linux, macOS)
+C:\Users\<you>\.config\opencode\skills\recall\   (Windows)
+```
+
+2. In the repository you study in, open a session and say:
+
+> أنا عايز أبدأ نظام recall على الريبو دي
+
+The agent switches to **bootstrap mode**: it inspects the tree, proposes a taxonomy and a first slice of notes, and waits for your approval before writing anything.
+
+3. Alternatively, create `Reviews/` by hand from `templates/` and add the paragraph from `templates/AGENTS-snippet.md` to your `AGENTS.md`. Then the skill runs in **review mode** on the next session.
+
+## The three modes
+
+| Mode | You say | The agent does |
+|---|---|---|
+| Review | "اسألني" / "rickol" / "block" | builds 10–15 due items, asks, grades, explains, writes back |
+| Learn | "هنذاكر النوت دي" | reads, banks 5–12 items, lints coverage, runs an ungraded encoding check |
+| Bootstrap | "نبدأ recall هنا" | discovery → taxonomy → skeleton → map → first learn pass |
+
+## Daily flow
+
+```text
+start of session   → review block (12 min), all due items, failures first
+then               → new lesson / lab
+end of session     → bank the finished note, run the lint
+next day           → the items come back at +1 day
+```
+
+## The ladder
+
+| Stage | Next review |
+|---|---|
+| 0 — new or failed | +1 day |
+| 1 | +3 days |
+| 2 | +7 days |
+| 3 | +14 days |
+| 4 | +30 days |
+| 5 | +60 days, repeating |
+
+✅ advances · 🟡 holds at +2 · ❌ resets to 0 at +1 · fragile items (2+ lapses) need two consecutive ✅.
+
+## Scripts
+
+```bash
+# what is due, weakest tags, suggested block, dashboard
+python scripts/recall_stats.py --items Reviews/items.md --bank Reviews/bank \
+       --labs Reviews/labs.md --dashboard Reviews/dashboard.md
+
+# does every note heading have an item? are the banks well-formed?
+python scripts/bank_lint.py --bank Reviews/bank --items Reviews/items.md
+
+# map every note in a repo (whole vault at once, duplicates flagged)
+python scripts/map_repo.py --root . --subject web --out Reviews/map.md
+```
+
+`--today YYYY-MM-DD` and `--json` are available on the stats script; `--mode sweep|cumulative` changes the suggested block.
+
+## Files it creates
+
+```text
+Reviews/
+├── README.md      index + repo settings          tracked
+├── items.md       scheduler state                tracked
+├── log.md         one row per block              tracked
+├── analytics.md   findings                       tracked
+├── labs.md        practical evidence             tracked
+├── map.md         note status map (generated)    tracked
+├── dashboard.md   mastery + CV gate (generated)  tracked
+├── bank/          questions + answer keys        UNTRACKED
+└── sessions/      what was asked and graded      UNTRACKED
+```
+
+`bank/` and `sessions/` are untracked on purpose: an answer key in a public repo is a spoiler, and a session record is personal.
+
+## Design rules worth knowing
+
+- **Questions are written when the note is finished**, not when the review starts.
+- **The item is scheduled; the variants are not.** One item, 2–3 phrasings.
+- **The answer key is a rubric**, and the explanation is regenerated each time from the exact error.
+- **Coverage is enforced by a lint**, because an agent can silently skip a section.
+- **Every note heading must be covered or explicitly marked `reference only`.**
+- **The block does not grow.** If the bank grows past what the block can ask, items wait — they do not compress.
+
+## Documentation
+
+| Document | For |
+|---|---|
+| [`docs/install.md`](docs/install.md) | install, verify, troubleshoot |
+| [`docs/quickstart.md`](docs/quickstart.md) | a full walkthrough of the first two weeks |
+| [`docs/design.md`](docs/design.md) | every decision (D1–D25) with its reason and evidence |
+| [`docs/faq.md`](docs/faq.md) | why Markdown, why untracked, why 12 items, why mastery starts near zero |
+| [`CHANGELOG.md`](CHANGELOG.md) | what changed and why the first version exists |
+
+## Tests
+
+```bash
+python tests/run_tests.py     # 9 checks, no dependencies
+```
+
+The suite runs the three scripts against `tests/fixture/` and asserts the numbers. It is also the CI job in `.github/workflows/tests.yml` (Python 3.10 and 3.12).
+
+## What this is not
+
+- **Not Anki.** Cards schedule phrases; these items carry a coverage link, a level and a rubric.
+- **Not a course.** It does not teach; it measures what survived from what you already studied.
+- **Not automatic.** The agent banks items when a note is finished, and a block is a conversation. The scripts only compute.
+- **Not a guarantee.** Nothing prevents forgetting. The system makes forgetting **visible within days**, and names exactly what fell out.
+
+## Status
+
+v1.0.0 — design complete, scripts tested, documentation written, an Android study repository running on it since 2026-12-14.
+
+## Licence
+
+MIT — see [`LICENSE`](LICENSE).
+
